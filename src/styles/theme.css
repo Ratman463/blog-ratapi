@@ -1,0 +1,50 @@
+/* Register design tokens for Tailwind v4 — Warm Editorial Paper (nuym.cn + ui-ux-pro-max) */
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-sage: var(--sage);
+  --font-app:
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", ui-sans-serif,
+    system-ui, -apple-system, sans-serif;
+  --font-editorial:
+    "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", Georgia,
+    "Times New Roman", serif;
+  --font-mono:
+    "JetBrains Mono", "Cascadia Code", "Fira Code", Consolas, ui-monospace,
+    monospace;
+}
+
+/* Light theme: Warm Parchment & Terracotta Ink (WCAG AA verified) */
+:root,
+[data-theme="light"] {
+  --background: #faf9f5;
+  --surface: #f0eee6;
+  --foreground: #141413;
+  --accent: #c6613f;
+  --accent-foreground: #faf9f5;
+  --muted: #e8e6dc;
+  --muted-foreground: #66655f;
+  --border: #dedcd1;
+  --sage: #bcd1ca;
+  --nav-glass-bg: rgba(250, 249, 245, 0.84);
+}
+
+/* Dark theme: Warm Charcoal & Luminous Terracotta */
+[data-theme="dark"] {
+  --background: #161614;
+  --surface: #201f1c;
+  --foreground: #f2f0e8;
+  --accent: #e07b58;
+  --accent-foreground: #161614;
+  --muted: #2a2925;
+  --muted-foreground: #a5a298;
+  --border: #2e2d28;
+  --sage: #5b726a;
+  --nav-glass-bg: rgba(22, 22, 20, 0.84);
+}

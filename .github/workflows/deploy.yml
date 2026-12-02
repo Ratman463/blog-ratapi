@@ -1,0 +1,56 @@
+name: Build and Deploy Blog
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-blog
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Build Astro & Pagefind
+        run: npm run build
+
+      - name: Package dist
+        run: tar -czf blog-dist.tar.gz -C dist .
+
+      - name: Deploy to server via SSH
+        env:
+          SSH_KEY: ${{ secrets.SSH_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+
+          scp -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new blog-dist.tar.gz "${SSH_USER}@${SSH_HOST}:/tmp/blog-dist.tar.gz"
+
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=accept-new "${SSH_USER}@${SSH_HOST}" '
+            set -e
+            mkdir -p /var/www/blog
+            rm -rf /tmp/blog_extract
+            mkdir -p /tmp/blog_extract
+            tar -xzf /tmp/blog-dist.tar.gz -C /tmp/blog_extract
+            rsync -a --delete /tmp/blog_extract/ /var/www/blog/
+            rm -rf /tmp/blog_extract /tmp/blog-dist.tar.gz
+            echo "DEPLOY_SUCCESS"
+          '

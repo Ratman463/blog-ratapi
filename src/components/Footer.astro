@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import Socials from "./Socials.astro";
+import { useTranslations } from "@/i18n";
+
+type Props = {
+  noMarginTop?: boolean;
+} & HTMLAttributes<"footer">;
+
+const { noMarginTop = false, class: className, ...attrs } = Astro.props;
+
+const t = useTranslations(Astro.currentLocale);
+const currentYear = new Date().getFullYear();
+---
+
+<footer
+  class:list={["app-layout", { "mt-auto": !noMarginTop }, className]}
+  {...attrs}
+>
+  <div
+    class="border-border text-muted-foreground flex flex-col items-center justify-between gap-3 border-t py-8 text-xs sm:flex-row-reverse"
+  >
+    <Socials />
+    <div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1">
+      <span>&copy; {currentYear} RatAPI</span>
+      <span aria-hidden="true">·</span>
+      <span>{t.footer.allRightsReserved}</span>
+    </div>
+  </div>
+</footer>
